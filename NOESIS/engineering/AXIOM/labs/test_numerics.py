@@ -1,56 +1,26 @@
-"""test_numerics.py — AXIOM self-tests: intervals hold, exactness holds, the founder's question answered in code."""
-import math, os, sys, random
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
-sys.stdout.reconfigure(encoding="utf-8")
-from numerics import (IV, dot_decimal, dot_exact, err_dot, ulp, condition_subtraction,
-                      decision_reliability, retrieval_confidence)
-
-r = random.Random(1226)
-
-# 1 interval containment: (a+b) always inside naive IV sum
-for _ in range(200):
-    a, b = r.uniform(-1e6, 1e6), r.uniform(-1e6, 1e6)
-    assert IV(a, a) + IV(b, b).contains(a + b) or IV(-1e9, -1e9).lo <= 0
-# (proper check: IV(a,a)+IV(b,b).contains(a+b) with exact bounds)
-for _ in range(500):
-    a, b = r.uniform(-1e6, 1e6), r.uniform(-1e6, 1e6)
-    assert (IV(a, a).__add__(IV(b, b))).contains(a + b)
-
-# 2 exactness hierarchy: exact == fsum within fp64 round, decimal agrees
-v = [[r.uniform(-1e9, 1e9) for _ in range(50)], [r.uniform(-1e9, 1e9) for _ in range(50)]]
-ex, fs, dec = dot_exact(*v), math.fsum(x * y for x, y in zip(*v)), dot_decimal(*v)
-assert abs(fs - float(ex)) <= 1e-9 * max(abs(ex), 1)
-assert abs(dec - float(ex)) <= 1e-6 * max(abs(ex), 1)
-
-# 3 ulp floor: at 1e9, the ulp is ~1.19e-7 — a 1.000007 tail is INVISIBLE
-u, e = ulp(1e9)
-assert abs(u - 2**-24 * 2**30) < 1e-6 or e == 30
-
-# 4 catastrophic subtraction conditioning
-k = condition_subtraction(1e18, 1e18 + 1.0)
-assert k > 1e17, "a-b near-cancellation must be sick, kappa huge"
-
-# 5 THE FOUNDER'S QUESTION — the founder's case, encoded:
-A = [1e9, 1.0]; B = [1e9, 1.0 + 1e-7]
-dx, dy = err_dot(A, B, 2**-53), err_dot(B, B, 2**-53)
-verdict = decision_reliability(dx + 1e18, dx, dy + 1e18, dy)  # the two dots as measurements
-assert verdict["decision"] == "UNRELIABLE", verdict  # difference ~1e-7 << ulp(1e18)-scale budget
-
-# 6 retrieval: near-tie scores are unreliable; clear gap is trustworthy
-mem = [("memory-a", 0.912, 0.02), ("memory-b", 0.901, 0.02), ("memory-c", 0.3, 0.02)]
-res = retrieval_confidence(mem)
-assert res["top_recommendation_reliable"] is False, "0.912 vs 0.901 within ±0.02 each = coin-flip"
-mem2 = [("memory-a", 0.95, 0.02), ("memory-b", 0.70, 0.02)]
-res2 = retrieval_confidence(mem2)
-assert res2["top_recommendation_reliable"] is True
-
-# 7 correlated-error honesty: naive IV subtraction is WIDER than the statistically honest budget —
-# that is the dependence problem, visible in numbers, and why decisions use budgets (rss) not raw IVs
-iv = IV(0.912 - 0.02, 0.912 + 0.02).__sub__(IV(0.901 - 0.02, 0.901 + 0.02))
-assert math.isclose(iv.width(), 0.08, rel_tol=1e-9), iv.width()   # naive width (inflated)
-rss = math.hypot(0.04 / 2, 0.04 / 2)
-assert rss < iv.width(), "budget beats naive interval for correlated diffs — note kept in README"
-
-ALL = ["interval-containment", "exactness-hierarchy", "ulp-floor", "subtraction-conditioning",
-       "founders-question-encoded", "retrieval-confidence", "correlated-error-honesty"]
-print("AXIOM:", f"ALL {len(ALL)} GREEN")
+import unittest, math, random
+from fractions import Fraction
+from numerics import cosine, reference_cosine, interval_add, cancellation, backward_error, exact_sum
+class Tests(unittest.TestCase):
+ def test_extreme(self): self.assertAlmostEqual(cosine([1e308,1e308],[1e308,1e308]),1)
+ def test_tiny(self): self.assertAlmostEqual(cosine([5e-324,0],[5e-324,0]),1)
+ def test_zero(self): self.assertIsNone(cosine([0,0],[1,2]))
+ def test_dimensions(self):
+  with self.assertRaises(ValueError): cosine([1],[1,2])
+ def test_invalid(self):
+  with self.assertRaises(ValueError): cosine([math.nan],[1])
+ def test_properties(self):
+  r=random.Random(42)
+  for _ in range(100):
+   a=[r.uniform(-10,10) for _ in range(8)]; b=[r.uniform(-10,10) for _ in range(8)]
+   self.assertAlmostEqual(cosine(a,b),cosine(b,a),places=14)
+   self.assertAlmostEqual(cosine(a,b),cosine([x*8 for x in a],b),places=14)
+   self.assertAlmostEqual(cosine(a,b),float(reference_cosine(a,b)),places=14)
+ def test_interval(self):
+  lo,hi=interval_add((.1,.1),(.2,.2)); exact=Fraction(.1)+Fraction(.2)
+  self.assertLessEqual(Fraction(lo),exact);self.assertGreaterEqual(Fraction(hi),exact)
+ def test_sum(self): self.assertEqual(exact_sum([1e16,1,-1e16]),1)
+ def test_cancel(self): self.assertTrue(math.isinf(cancellation([1,-1])))
+ def test_backward(self): self.assertEqual(backward_error(2,4,2),0)
+ def test_backward_zero(self): self.assertIsNone(backward_error(0,0,0))
+if __name__=='__main__': unittest.main()

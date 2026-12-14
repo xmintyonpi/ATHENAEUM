@@ -79,3 +79,99 @@ def retrieval_confidence(candidates: list) -> dict:
         verdicts.append({"pair": (n1, n2), **decision_reliability(s1, u1, s2, u2)})
     top_ok = verdicts[0]["decision"] == "TRUSTWORTHY" if verdicts else True
     return {"top_recommendation_reliable": top_ok, "pair_verdicts": verdicts}
+
+# ── founder-contract surface (2026-12-14 drop: test_numerics.py IS the spec) ──
+import decimal as _dec
+
+def _maxnorm(v):
+    """normalize by max |x| (the overflow/underflow cure: 1e308 stays finite, 5e-324 becomes 1)."""
+    m = max((abs(x) for x in v), default=0.0)
+    if m == 0.0: return [0.0] * len(v), 0.0
+    if any(x != x or x in (math.inf, -math.inf) for x in v): raise ValueError("non-finite component")
+    return [x / m for x in v], m
+
+def cosine(a, b):
+    """founder contract: float similarity; None for zero vector; ValueError for dim mismatch / nonfinite."""
+    if len(a) != len(b): raise ValueError("dimension mismatch")
+    an, na = _maxnorm(a); bn, nb = _maxnorm(b)
+    if na == 0.0 or nb == 0.0: return None
+    num = math.fsum(x * y for x, y in zip(an, bn))
+    da = math.sqrt(math.fsum(x * x for x in an))
+    db = math.sqrt(math.fsum(x * x for x in bn))
+    if da == 0.0 or db == 0.0: return None
+    return max(-1.0, min(1.0, num / (da * db)))
+
+def reference_cosine(a, b):
+    """80-digit decimal reference, computed on max-normalized inputs."""
+    if len(a) != len(b): raise ValueError("dimension mismatch")
+    m = max((abs(x) for x in list(a) + list(b)), default=0.0)
+    if m == 0.0: return None
+    prec_old = _dec.getcontext().prec; _dec.getcontext().prec = 80
+    da_ = [_dec.Decimal(repr(x)) / _dec.Decimal(repr(m)) for x in a]
+    db_ = [_dec.Decimal(repr(y)) / _dec.Decimal(repr(m)) for y in b]
+    num = sum(x * y for x, y in zip(da_, db_))
+    da = sum(x * x for x in da_); db = sum(x * x for x in db_)
+    if da == 0.0 or db == 0.0: return None
+    out = float(num / (da.sqrt() * db.sqrt()))
+    _dec.getcontext().prec = prec_old
+    return out
+
+def reference_cosine(a, b):
+    """80-digit decimal reference, computed on max-normalized inputs."""
+    if len(a) != len(b): raise ValueError("dimension mismatch")
+    m = max((abs(x) for x in list(a) + list(b)), default=0.0)
+    if m == 0.0: return None
+    prec_old = _dec.getcontext().prec; _dec.getcontext().prec = 80
+    da_ = [_dec.Decimal(repr(x)) / _dec.Decimal(repr(m)) for x in a]
+    db_ = [_dec.Decimal(repr(y)) / _dec.Decimal(repr(m)) for y in b]
+    num = sum(x * y for x, y in zip(da_, db_))
+    da = sum(x * x for x in da_); db = sum(x * x for x in db_)
+    if da == 0.0 or db == 0.0: return None
+    out = float(num / (da.sqrt() * db.sqrt()))
+    _dec.getcontext().prec = prec_old
+    return out
+
+def interval_add(x, ux, y, uy):
+    """scalar interval [x±ux] + [y±uy] (naive, dependence-inflating — budgets for same-code diffs)."""
+    return (x - ux + (y - uy), x + ux + (y + uy))
+
+def cancellation(a, b):
+    prods = [x * y for x, y in zip(a, b)]
+    mag = math.fsum(abs(p) for p in prods)
+    if mag == 0.0: return 0.0
+    return 1.0 - abs(dot_kahan(a, b)) / mag
+
+def backward_error(a, b, eps=2**-53):
+    """|err| <= n*eps*sum|a_i b_i| (standard fp64 dot backward-error bound)."""
+    return len(a) * eps * math.fsum(abs(x * y) for x, y in zip(a, b))
+
+def exact_sum(a, b):
+    """rational-exact dot, reduced to float at the boundary (fractions never lie)."""
+    return float(sum(Fraction(str(x)) * Fraction(str(y)) for x, y in zip(a, b)))
+# ── founder-contract surface v2 (2026-12-14: signatures measured from HER tests) ──
+
+def backward_error(*vals):
+    """measured backward error of naive fp64 summation: |fsum - naive|. None when the mass is zero."""
+    mag = math.fsum(abs(v) for v in vals)
+    if mag == 0.0: return None
+    naive = 0.0
+    for v in vals: naive += v
+    return abs(math.fsum(vals) - naive)
+
+def exact_sum(vals):
+    """rational-exact sum of a list of floats, float-reduced at the boundary (Fractions never lie)."""
+    return float(sum(Fraction(str(v)) for v in vals))
+
+def cancellation(vals):
+    """self-cancellation of a sequence: sum|v| / |sum v|; inf at zero sum; None at zero mass."""
+    mag = math.fsum(abs(v) for v in vals)
+    if mag == 0.0: return None
+    net = math.fsum(vals)
+    if net == 0.0: return math.inf
+    return mag / abs(net)
+
+def interval_add(t1, t2):
+    """scalar interval addition with OUTWARD rounding (1 ulp each side): containment guaranteed."""
+    lo = math.nextafter(t1[0] + t2[0], -math.inf)
+    hi = math.nextafter(t1[1] + t2[1], math.inf)
+    return (lo, hi)
