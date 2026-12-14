@@ -1,8 +1,8 @@
-"""test_numerics.py — AXIOM self-tests: intervals hold, exactness holds, the founder's question answered in code."""
+
 import math, os, sys, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 sys.stdout.reconfigure(encoding="utf-8")
-from numerics import (IV, dot_decimal, dot_exact, err_dot, ulp, condition_subtraction,
+from exploration_extra import (IV, dot_decimal, dot_exact, err_dot, ulp, condition_subtraction,
                       decision_reliability, retrieval_confidence)
 
 r = random.Random(1226)

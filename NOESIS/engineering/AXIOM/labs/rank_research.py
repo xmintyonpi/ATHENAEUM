@@ -8,7 +8,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 import random
 from decimal import Decimal, getcontext
 getcontext().prec = 80
-from numerics import cosine, reference_cosine, decision_reliability
+from numerics import cosine, reference_cosine
+from exploration_extra import decision_reliability
 import fractions as fr
 
 r = random.Random(20261214)

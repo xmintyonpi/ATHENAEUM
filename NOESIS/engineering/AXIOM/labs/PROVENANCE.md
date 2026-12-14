@@ -3,3 +3,9 @@
 - Numerics surface v2 implemented to her signatures (measured from the failing tests, which is the honest way).
 - `test_axiom_core.py` — Mintyy's exploration-era suite (intervals/decision-reliability/retrieval) — 7/7.
 All green. ❤
+
+## Scope correction 2026-12-14 00:2x Z (file_75)
+Founder re-sent numerics.py EXACT → canonical labs/numerics.py = founder file BYTE-EXACT (cmp ✓).
+My utilities relocated to labs/exploration_extra.py (additive, beside it). Imports updated.
+Suites: hers 11/11 OK · mine 7/7 GREEN · rank_research executes (findings → discoveries).
+Scope law: additive only, additive forever, unless the founder merges. ❤
