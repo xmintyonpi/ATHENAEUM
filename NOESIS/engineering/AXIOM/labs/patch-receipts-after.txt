@@ -1,0 +1,23 @@
+test_dense_identical (test_similarity.SimilarityTests.test_dense_identical) ... ok
+test_dimension_mismatch (test_similarity.SimilarityTests.test_dimension_mismatch) ... ok
+test_empty (test_similarity.SimilarityTests.test_empty) ... ok
+test_huge (test_similarity.SimilarityTests.test_huge) ... ok
+test_inf (test_similarity.SimilarityTests.test_inf) ... ok
+test_mixed (test_similarity.SimilarityTests.test_mixed) ... ok
+test_nan (test_similarity.SimilarityTests.test_nan) ... ok
+test_no_mutation (test_similarity.SimilarityTests.test_no_mutation) ... ok
+test_opposite (test_similarity.SimilarityTests.test_opposite) ... ok
+test_orthogonal (test_similarity.SimilarityTests.test_orthogonal) ... ok
+test_scale_invariance (test_similarity.SimilarityTests.test_scale_invariance) ... ok
+test_sparse_disjoint (test_similarity.SimilarityTests.test_sparse_disjoint) ... ok
+test_sparse_identical (test_similarity.SimilarityTests.test_sparse_identical) ... ok
+test_sparse_order (test_similarity.SimilarityTests.test_sparse_order) ... ok
+test_sparse_overlap (test_similarity.SimilarityTests.test_sparse_overlap) ... ok
+test_symmetry_and_bounds (test_similarity.SimilarityTests.test_symmetry_and_bounds) ... ok
+test_tiny (test_similarity.SimilarityTests.test_tiny) ... ok
+test_zero (test_similarity.SimilarityTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.003s
+
+OK

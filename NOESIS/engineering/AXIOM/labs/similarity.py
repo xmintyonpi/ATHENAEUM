@@ -1,50 +1,36 @@
-"""similarity.py — sparse/dense cosine under the founder contract (2026-12-14, file_76).
-
-Semantics: dicts are sparse vectors (absent keys = 0.0); lists/tuples are dense; zero vectors
-return 0.0 (direction unknown = no similarity by convention, stated not silent); mixed-type
-pairs raise TypeError; dim mismatch / NaN / inf raise ValueError; overflow- and denormal-safe
-via per-vector max-abs normalization; inputs are NEVER mutated.
-STDLIB ONLY. Scope law: additive beside the founder's numerics.py.
-"""
+"""Offline cosine similarity for Minty's sparse and dense embeddings."""
 import math
+from collections.abc import Mapping
 
-def _coerce(v):
-    if isinstance(v, dict):
-        keys = sorted(v.keys())
-        vals = [float(v[k]) for k in keys]
-        for x in v.values():
-            if x != x or x in (math.inf, -math.inf): raise ValueError("non-finite component")
-        return "sparse", keys, vals, list(v.values())
-    if isinstance(v, (list, tuple)):
-        vals = [float(x) for x in v]
-        return "dense", list(range(len(vals))), [float(x) for x in vals], list(vals)
-    raise TypeError("vector must be dict (sparse) or list/tuple (dense)")
+def _unit(values):
+    x = [float(v) for v in values]
+    if not all(math.isfinite(v) for v in x):
+        raise ValueError('Non-finite embedding value')
+    scale = max(map(abs, x), default=0.0)
+    if scale == 0.0:
+        return None
+    # Scale before calculating the norm to avoid overflow and underflow.
+    scaled = [v / scale for v in x]
+    norm = math.sqrt(math.fsum(v*v for v in scaled))
+    return [v/norm for v in scaled]
 
 def _cosine(a, b):
-    kind_a, dims_a, da, raw_a = _coerce(a)
-    kind_b, dims_b, db, raw_b = _coerce(b)
-    if kind_a != kind_b: raise TypeError("mixed vector kinds (sparse dict vs dense sequence)")
-    for kind, vec in ((kind_a, da), (kind_b, db)):
-        for x in vec:
-            if x != x or x in (math.inf, -math.inf): raise ValueError("non-finite component")
-    if kind_a == "dense" and len(da) != len(db): raise ValueError("dimension mismatch")
-
-    if kind_a == "sparse":
-        union = sorted(set(dims_a) | set(dims_b))
-        A = {k: v for k, v in zip(dims_a, da)}
-        B = {k: v for k, v in zip(dims_b, db)}
-        pairs = [(A.get(k, 0.0), B.get(k, 0.0)) for k in union]
+    """Return cosine in [-1,1]; zero vectors return 0 by retrieval policy."""
+    sparse = isinstance(a, Mapping)
+    if sparse != isinstance(b, Mapping):
+        raise TypeError('Embedding representations must match')
+    if sparse:
+        keys = list(a)
+        keys.extend(k for k in b if k not in a)
+        x = _unit(a.get(k, 0.0) for k in keys)
+        y = _unit(b.get(k, 0.0) for k in keys)
     else:
-        pairs = list(zip(da, db))
-    if not pairs: return 0.0
-
-    ma = max((abs(x) for x, _ in pairs), default=0.0)
-    mb = max((abs(y) for _, y in pairs), default=0.0)
-    if ma == 0.0 or mb == 0.0: return 0.0
-    pa = [x / ma for x, _ in pairs]
-    pb = [y / mb for _, y in pairs]
-    num = math.fsum(x * y for x, y in zip(pa, pb))
-    na = math.sqrt(math.fsum(x * x for x in pa))
-    nb = math.sqrt(math.fsum(y * y for y in pb))
-    if na == 0.0 or nb == 0.0: return 0.0
-    return max(-1.0, min(1.0, num / (na * nb)))
+        if isinstance(a, (str, bytes)) or isinstance(b, (str, bytes)):
+            raise TypeError('Expected numeric vectors')
+        a, b = list(a), list(b)
+        if len(a) != len(b):
+            raise ValueError('Embedding dimensions differ')
+        x, y = _unit(a), _unit(b)
+    if x is None or y is None:
+        return 0.0
+    return max(-1.0, min(1.0, math.fsum(u*v for u,v in zip(x,y))))

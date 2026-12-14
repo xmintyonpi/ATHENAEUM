@@ -1,0 +1,134 @@
+test_dense_identical (test_similarity.SimilarityTests.test_dense_identical) ... FAIL
+test_dimension_mismatch (test_similarity.SimilarityTests.test_dimension_mismatch) ... FAIL
+test_empty (test_similarity.SimilarityTests.test_empty) ... ok
+test_huge (test_similarity.SimilarityTests.test_huge) ... FAIL
+test_inf (test_similarity.SimilarityTests.test_inf) ... FAIL
+test_mixed (test_similarity.SimilarityTests.test_mixed) ... ERROR
+test_nan (test_similarity.SimilarityTests.test_nan) ... FAIL
+test_no_mutation (test_similarity.SimilarityTests.test_no_mutation) ... ok
+test_opposite (test_similarity.SimilarityTests.test_opposite) ... FAIL
+test_orthogonal (test_similarity.SimilarityTests.test_orthogonal) ... ok
+test_scale_invariance (test_similarity.SimilarityTests.test_scale_invariance) ... FAIL
+test_sparse_disjoint (test_similarity.SimilarityTests.test_sparse_disjoint) ... ok
+test_sparse_identical (test_similarity.SimilarityTests.test_sparse_identical) ... ok
+test_sparse_order (test_similarity.SimilarityTests.test_sparse_order) ... FAIL
+test_sparse_overlap (test_similarity.SimilarityTests.test_sparse_overlap) ... FAIL
+test_symmetry_and_bounds (test_similarity.SimilarityTests.test_symmetry_and_bounds) ... FAIL
+test_tiny (test_similarity.SimilarityTests.test_tiny) ... FAIL
+test_zero (test_similarity.SimilarityTests.test_zero) ... ok
+
+======================================================================
+ERROR: test_mixed (test_similarity.SimilarityTests.test_mixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 16, in test_mixed
+    with self.assertRaises(TypeError): _cosine({'a':1},[1])
+                                       ~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/data/minty-retrieval-patch/similarity.py", line 2, in _cosine
+    if isinstance(a, dict): a,b=list(a.values()),[b.get(k,0) for k in a]
+                                                  ^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+FAIL: test_dense_identical (test_similarity.SimilarityTests.test_dense_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 7, in test_dense_identical
+    def test_dense_identical(self): self.assertAlmostEqual(_cosine([3,4],[3,4]),1)
+                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 25 != 1 within 7 places (24 difference)
+
+======================================================================
+FAIL: test_dimension_mismatch (test_similarity.SimilarityTests.test_dimension_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 14, in test_dimension_mismatch
+    with self.assertRaises(ValueError): _cosine([1],[1,2])
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_huge (test_similarity.SimilarityTests.test_huge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 21, in test_huge
+    def test_huge(self): self.assertAlmostEqual(_cosine([1.7e308,1.7e308],[1,1]),1)
+                         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: inf != 1 within 7 places (inf difference)
+
+======================================================================
+FAIL: test_inf (test_similarity.SimilarityTests.test_inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 20, in test_inf
+    with self.assertRaises(ValueError): _cosine({'a':float('inf')},{'a':1})
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nan (test_similarity.SimilarityTests.test_nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 18, in test_nan
+    with self.assertRaises(ValueError): _cosine([float('nan')],[1])
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_opposite (test_similarity.SimilarityTests.test_opposite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 9, in test_opposite
+    def test_opposite(self): self.assertAlmostEqual(_cosine([3,4],[-3,-4]),-1)
+                             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: -25 != -1 within 7 places (24 difference)
+
+======================================================================
+FAIL: test_scale_invariance (test_similarity.SimilarityTests.test_scale_invariance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 8, in test_scale_invariance
+    def test_scale_invariance(self): self.assertAlmostEqual(_cosine([3,4],[6,8]),1)
+                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 50 != 1 within 7 places (49 difference)
+
+======================================================================
+FAIL: test_sparse_order (test_similarity.SimilarityTests.test_sparse_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 28, in test_sparse_order
+    def test_sparse_order(self): self.assertAlmostEqual(_cosine({'a':3,'b':4},{'b':4,'a':3}),1)
+                                 ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 25 != 1 within 7 places (24 difference)
+
+======================================================================
+FAIL: test_sparse_overlap (test_similarity.SimilarityTests.test_sparse_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 5, in test_sparse_overlap
+    def test_sparse_overlap(self): self.assertAlmostEqual(_cosine({'a':1,'b':1},{'a':1}),1/math.sqrt(2))
+                                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0.7071067811865475 within 7 places (0.29289321881345254 difference)
+
+======================================================================
+FAIL: test_symmetry_and_bounds (test_similarity.SimilarityTests.test_symmetry_and_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 27, in test_symmetry_and_bounds
+    s=_cosine(a,b); self.assertTrue(-1<=s<=1); self.assertAlmostEqual(s,_cosine(b,a))
+                    ~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_tiny (test_similarity.SimilarityTests.test_tiny)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/minty-retrieval-patch/test_similarity.py", line 22, in test_tiny
+    def test_tiny(self): self.assertAlmostEqual(_cosine([5e-324,5e-324],[1,1]),1)
+                         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1e-323 != 1 within 7 places (1.0 difference)
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.003s
+
+FAILED (failures=11, errors=1)

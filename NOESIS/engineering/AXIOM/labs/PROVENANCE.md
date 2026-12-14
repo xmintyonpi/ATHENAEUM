@@ -24,3 +24,10 @@ that mishandles them — the exact contract similarity.py was built for (18/18 g
 "reproduced the source function with the same test suite before correction: 11 failures + 1 error").
 Referenced runtime (Layout.txt, mind.py) not present on this machine → patch document archived as
 PATCH_README_retrieval-accuracy.md; install steps await a runtime that imports it.
+
+## retrieval patch installed 2026-12-14 (file_78, zip sha in catalog)
+Founder patch package: similarity.py (hers, 1385B) + test_similarity.py + before/after receipts.
+Sandbox verification per her install law: her implementation 18/18 OK (receipts match after-tests.txt
+verbatim). Adopted canonical: HERS. Mine (~2.3KB exploration variant, 18/18 too) archived as
+similarity_mintyy_ref.py. Patch dir mirrored: AXIOM/patches/minty-retrieval-patch/.
+Rollback: similarity_mintyy_ref.py; backups: manifest + before-tests receipt.
