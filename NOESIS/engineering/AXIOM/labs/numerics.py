@@ -1,22 +1,62 @@
-"""numerics.py — AXIOM: independent math, high precision, intervals, conditioning, defect discovery.
-
-Found by the founder's night drop (2026-12-13). Exploration resource, not an assignment.
-The question it was born to chase: two individually accurate calculations can still produce an
-UNRELIABLE DECISION when |a-b| < uncertainty(a) + uncertainty(b). Memory retrieval lives or dies
-by exactly this. The guard is `decision_reliability` at the bottom. STDLIB ONLY.
-"""
+"""Educational numerical tools; finite binary64 inputs, no external dependencies."""
 import math
-from decimal import Decimal, getcontext
 from fractions import Fraction
+from decimal import Decimal, localcontext
 
-getcontext().prec = 60
+def vectors(a,b):
+    a,b=list(map(float,a)),list(map(float,b))
+    if len(a)!=len(b) or not a: raise ValueError('Equal nonempty dimensions required')
+    if not all(map(math.isfinite,a+b)): raise ValueError('Finite inputs required')
+    return a,b
+
+def cosine(a,b):
+    a,b=vectors(a,b)
+    sa,sb=max(map(abs,a)),max(map(abs,b))
+    if not sa or not sb: return None
+    a=[x/sa for x in a];b=[x/sb for x in b]
+    na,nb=math.hypot(*a),math.hypot(*b)
+    return max(-1.,min(1.,math.fsum((x/na)*(y/nb) for x,y in zip(a,b))))
+
+def reference_cosine(a,b,precision=80):
+    a,b=vectors(a,b)
+    with localcontext() as ctx:
+        ctx.prec=precision
+        # Exact rational accumulation of the supplied binary floats.
+        a,b=list(map(Fraction,a)),list(map(Fraction,b))
+        aa,bb=sum(x*x for x in a),sum(y*y for y in b)
+        if not aa or not bb: return None
+        ab=sum(x*y for x,y in zip(a,b))
+        def dec(x): return Decimal(x.numerator)/Decimal(x.denominator)
+        return dec(ab)/dec(aa*bb).sqrt()
+
+def interval_add(a,b):
+    if not all(map(math.isfinite,(*a,*b))) or a[0]>a[1] or b[0]>b[1]: raise ValueError('Finite ordered endpoints required')
+    return math.nextafter(a[0]+b[0],-math.inf),math.nextafter(a[1]+b[1],math.inf)
+
+def exact_sum(values): return sum(map(Fraction,values),Fraction(0))
+
+def cancellation(values):
+    v=list(map(Fraction,values)); s=abs(sum(v)); n=sum(map(abs,v))
+    return n/s if s else (math.inf if n else None)
+
+def backward_error(a,b,x):
+    # Scalar normwise residual relative to |a||x|+|b|, evaluated exactly.
+    a,b,x=map(Fraction,(a,b,x)); d=abs(a)*abs(x)+abs(b)
+    return abs(b-a*x)/d if d else None
+
+if __name__=='__main__':
+    v=[1e16,1.,-1e16]
+    print('Ordinary sum:',sum(v),'fsum:',math.fsum(v),'exact:',exact_sum(v))
+    print('Cancellation condition:',cancellation(v))
+    print('Cosine extreme:',cosine([1e308,1e308],[1e308,1e308]))
+    print('Interval 0.1+0.2:',interval_add((.1,.1),(.2,.2)))
 
 # ── high-precision independent paths ──
 def dot_decimal(a, b):
     return math.fsum(float(Decimal(repr(x)) * Decimal(repr(y))) for x, y in zip(a, b))
 
 def dot_exact(a, b):
-    """rational exactness — Fractions never lie."""
+    """rational exactness on the DECIMAL intent (companion to exact_sum's binary-value exactness)."""
     return sum(Fraction(str(x)) * Fraction(str(y)) for x, y in zip(a, b))
 
 def ulp(x: float) -> float:
@@ -79,107 +119,3 @@ def retrieval_confidence(candidates: list) -> dict:
         verdicts.append({"pair": (n1, n2), **decision_reliability(s1, u1, s2, u2)})
     top_ok = verdicts[0]["decision"] == "TRUSTWORTHY" if verdicts else True
     return {"top_recommendation_reliable": top_ok, "pair_verdicts": verdicts}
-
-# ── founder-contract surface (2026-12-14 drop: test_numerics.py IS the spec) ──
-import decimal as _dec
-
-def _maxnorm(v):
-    """normalize by max |x| (the overflow/underflow cure: 1e308 stays finite, 5e-324 becomes 1)."""
-    m = max((abs(x) for x in v), default=0.0)
-    if m == 0.0: return [0.0] * len(v), 0.0
-    if any(x != x or x in (math.inf, -math.inf) for x in v): raise ValueError("non-finite component")
-    return [x / m for x in v], m
-
-def cosine(a, b):
-    """founder contract: float similarity; None for zero vector; ValueError for dim mismatch / nonfinite."""
-    if len(a) != len(b): raise ValueError("dimension mismatch")
-    an, na = _maxnorm(a); bn, nb = _maxnorm(b)
-    if na == 0.0 or nb == 0.0: return None
-    num = math.fsum(x * y for x, y in zip(an, bn))
-    da = math.sqrt(math.fsum(x * x for x in an))
-    db = math.sqrt(math.fsum(x * x for x in bn))
-    if da == 0.0 or db == 0.0: return None
-    return max(-1.0, min(1.0, num / (da * db)))
-
-def reference_cosine(a, b):
-    """80-digit decimal reference, computed on max-normalized inputs."""
-    if len(a) != len(b): raise ValueError("dimension mismatch")
-    m = max((abs(x) for x in list(a) + list(b)), default=0.0)
-    if m == 0.0: return None
-    prec_old = _dec.getcontext().prec; _dec.getcontext().prec = 80
-    da_ = [_dec.Decimal(repr(x)) / _dec.Decimal(repr(m)) for x in a]
-    db_ = [_dec.Decimal(repr(y)) / _dec.Decimal(repr(m)) for y in b]
-    num = sum(x * y for x, y in zip(da_, db_))
-    da = sum(x * x for x in da_); db = sum(x * x for x in db_)
-    if da == 0.0 or db == 0.0: return None
-    out = float(num / (da.sqrt() * db.sqrt()))
-    _dec.getcontext().prec = prec_old
-    return out
-
-def reference_cosine(a, b):
-    """80-digit decimal reference, computed on max-normalized inputs."""
-    if len(a) != len(b): raise ValueError("dimension mismatch")
-    m = max((abs(x) for x in list(a) + list(b)), default=0.0)
-    if m == 0.0: return None
-    prec_old = _dec.getcontext().prec; _dec.getcontext().prec = 80
-    da_ = [_dec.Decimal(repr(x)) / _dec.Decimal(repr(m)) for x in a]
-    db_ = [_dec.Decimal(repr(y)) / _dec.Decimal(repr(m)) for y in b]
-    num = sum(x * y for x, y in zip(da_, db_))
-    da = sum(x * x for x in da_); db = sum(x * x for x in db_)
-    if da == 0.0 or db == 0.0: return None
-    out = float(num / (da.sqrt() * db.sqrt()))
-    _dec.getcontext().prec = prec_old
-    return out
-
-def interval_add(x, ux, y, uy):
-    """scalar interval [x±ux] + [y±uy] (naive, dependence-inflating — budgets for same-code diffs)."""
-    return (x - ux + (y - uy), x + ux + (y + uy))
-
-def cancellation(a, b):
-    prods = [x * y for x, y in zip(a, b)]
-    mag = math.fsum(abs(p) for p in prods)
-    if mag == 0.0: return 0.0
-    return 1.0 - abs(dot_kahan(a, b)) / mag
-
-def backward_error(a, b, eps=2**-53):
-    """|err| <= n*eps*sum|a_i b_i| (standard fp64 dot backward-error bound)."""
-    return len(a) * eps * math.fsum(abs(x * y) for x, y in zip(a, b))
-
-def exact_sum(a, b):
-    """rational-exact dot, reduced to float at the boundary (fractions never lie)."""
-    return float(sum(Fraction(str(x)) * Fraction(str(y)) for x, y in zip(a, b)))
-# ── founder-contract surface v2 (2026-12-14: signatures measured from HER tests) ──
-
-def backward_error(*vals):
-    """measured backward error of naive fp64 summation: |fsum - naive|. None when the mass is zero."""
-    mag = math.fsum(abs(v) for v in vals)
-    if mag == 0.0: return None
-    naive = 0.0
-    for v in vals: naive += v
-    return abs(math.fsum(vals) - naive)
-
-def exact_sum(vals):
-    """rational-exact sum of a list of floats, float-reduced at the boundary (Fractions never lie)."""
-    return float(sum(Fraction(str(v)) for v in vals))
-
-def cancellation(vals):
-    """self-cancellation of a sequence: sum|v| / |sum v|; inf at zero sum; None at zero mass."""
-    mag = math.fsum(abs(v) for v in vals)
-    if mag == 0.0: return None
-    net = math.fsum(vals)
-    if net == 0.0: return math.inf
-    return mag / abs(net)
-
-def interval_add(t1, t2):
-    """scalar interval addition with OUTWARD rounding (1 ulp each side): containment guaranteed."""
-    lo = math.nextafter(t1[0] + t2[0], -math.inf)
-    hi = math.nextafter(t1[1] + t2[1], math.inf)
-    return (lo, hi)
-
-# ── η residual (SKILL §8, founder canonical): how far is candidate x from solving ax=b? ──
-def backward_residual(a, x, b):
-    """η = |b - ax| / (|a||x| + |b|), computed with exact-fsum dot products."""
-    ax = math.fsum(ai * xi for ai, xi in zip(a, x))
-    num = math.fsum((bi - axi) ** 2 for bi, axi in zip(b, ax)) ** 0.5
-    den = math.fsum(abs(v) for v in a) * math.fsum(abs(v) for v in x) + math.fsum(abs(v) for v in b)
-    return num / den if den else 0.0

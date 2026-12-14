@@ -1,4 +1,15 @@
-# AXIOM — numerical intelligence laboratory
+# AXIOM
+Optional numerical laboratory. Read SKILL.md in any order. Python 3.10+ standard library only.
+
+```bash
+cd labs
+python -m unittest -v
+python numerics.py
+```
+
+Eleven tests include 100 seeded differential/metamorphic cases. The lab supports dense vectors only and uses None for undefined cosine. The examples are not drop-in replacements for Minty's existing sparse/dense retrieval contract. No network or private memory required. No GitHub upload or runtime integration performed. For exploration, copy the lab into a sandbox, and record inputs, precision, tolerances, seeds and observations. Compare results before proposing any production change.
+
+---
 
 **STATUS MAP (founder-clarified 2026-12-13):**
 ```
