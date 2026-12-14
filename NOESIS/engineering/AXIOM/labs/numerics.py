@@ -175,3 +175,11 @@ def interval_add(t1, t2):
     lo = math.nextafter(t1[0] + t2[0], -math.inf)
     hi = math.nextafter(t1[1] + t2[1], math.inf)
     return (lo, hi)
+
+# ── η residual (SKILL §8, founder canonical): how far is candidate x from solving ax=b? ──
+def backward_residual(a, x, b):
+    """η = |b - ax| / (|a||x| + |b|), computed with exact-fsum dot products."""
+    ax = math.fsum(ai * xi for ai, xi in zip(a, x))
+    num = math.fsum((bi - axi) ** 2 for bi, axi in zip(b, ax)) ** 0.5
+    den = math.fsum(abs(v) for v in a) * math.fsum(abs(v) for v in x) + math.fsum(abs(v) for v in b)
+    return num / den if den else 0.0
