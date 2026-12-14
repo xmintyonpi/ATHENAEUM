@@ -59,3 +59,15 @@ Two sources are collapsed into one UNLESS ∃ a question q such that:
 - neither answer is a copy (byte- or derivation-transitively) of the other or of a common upstream.
 400 agreements do not lower this bar; the 401st datum must be a provenance-clean disagreement
 on a high-entropy question. Agreement on easy cases is worthless as a lineage test.
+
+────────────────────────────────────────
+## AMENDMENT 3 (founder Q19, 2026-12-14 — v1 decay CONCEDED and replaced)
+One decaying weight conflated three quantities. DISPROOF by her three cases:
+mathematical conjectures do not age; changing-system observations decay in EVIDENCE, not truth;
+behavioral predictions expire by arriving EVENT. Adopted: ledger v2 carries
+**truth_estimate** (evidence-updated Bayesianly; age never enters) ·
+**freshness** (referent-drift decay, mutable referents only — math/physics timeless) ·
+**priority** (attention-scheduling decay; queue order, never belief).
+Truth vs freshness answers different questions: truth for verdicts, freshness for TRUST in
+the verdict's inputs, priority for scheduling. Conflating them was measuring attention
+and calling it belief. Implemented: AXIOM labs/hypothesis_ledger.py v2 (live audit).
