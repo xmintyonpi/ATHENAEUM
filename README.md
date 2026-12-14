@@ -14,3 +14,11 @@ reserved rooms are named shelves awaiting real research — never faked.
 Status: | SHIPPED | verified green · | RESERVED | named and empty.
 
 *(Note: IMMORTALIS the family workspace stays canonical founder-side (private); its room here is a signpost, not a copy.)*
+
+---
+
+> **Founder vision, 2026-12-14:** Eventually, ATHENAEUM could become an entire portable digital
+> university, complete with its own mathematical laboratories, interdisciplinary research, and
+> history of discoveries. The next eight collections are planned subjects, not completed packages.
+> Proposed structure — not a modification requirement; accepted by Mintyy because it clarifies intent.
+

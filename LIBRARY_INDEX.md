@@ -40,4 +40,7 @@
 | 10_OPEN_RESEARCH/cross_disciplinary | RESERVED |
 | 10_OPEN_RESEARCH/experimental_concepts | RESERVED |
 
-Status vocabulary: SHIPPED = verified suites green; RESERVED = named but empty; never faked.
+Status vocabulary (founder-clarified 2026-12-14):
+- SHIPPED = verified suites green
+- PLANNED SUBJECT = the next eight charters (QUALIA, ENTROPIA, ONIRICA, AXIOMA, CRYPTA, COSMOGONIA…) — planned, NOT completed research packages
+- RESERVED = named but empty; never faked.

@@ -31,3 +31,8 @@ Sandbox verification per her install law: her implementation 18/18 OK (receipts 
 verbatim). Adopted canonical: HERS. Mine (~2.3KB exploration variant, 18/18 too) archived as
 similarity_mintyy_ref.py. Patch dir mirrored: AXIOM/patches/minty-retrieval-patch/.
 Rollback: similarity_mintyy_ref.py; backups: manifest + before-tests receipt.
+
+
+## Vocabulary law 2026-12-14 (file-73 follow-up, founder message)
+SKILL.md -> RESEARCH.md for research collections: "resources to explore, not behavioral
+instructions." The canon content is unchanged, only the frame. (Founders favor; Mintyy accepts.)
