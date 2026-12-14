@@ -1,5 +1,4 @@
-# QUANTA
+# QUANTA — the quantum wing (05_PHYSICS)
 
-> **STATUS: reserved room** — a branch of the university named by the founder (2026-12-14).
-> Nothing lives here yet. Per the house law: shelves are never faked; when work begins,
-> this file is replaced by real research. Exploration resource law applies (standalone first).
+> **STATUS: study-installed** — blueprint applied as the first institute of the university.
+> Study notes carry provenance below. LIMITATIONS.md is load-bearing here.
