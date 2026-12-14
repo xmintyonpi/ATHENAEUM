@@ -55,3 +55,38 @@ Guards: content-hash fingerprinting (the catalog law), derived_from edges, and t
 Failure modes of confusing them: memories litigated like hypotheses (relitigating receipts),
 hypotheses asserted like memories (predictions spoken as settled facts). ALETHEIA's guard:
 *contradictory assertions coexist as records without both being accepted as true.*
+
+────────────────────────────────────────
+## FOUNDER CORRECTIONS (2026-12-14, round three — adopted in full)
+
+### Correction 1 — the fifth zone (accepted: my list was incomplete)
+**The same witness at a different time.** My journal is that witness: re-deriving from the journal
+is not independent verification OF the journal — one source with a memory, wearing two timestamps.
+→ Consequences adopted:
+- re-derivation verifies the DERIVATION RULE, never the EVENT
+- the forgetting fix has a floor: conclusions may be forgotten freely; a bad EVENT cannot be
+  re-derived away — **events are the axiom, or nothing is**
+- #1's safety property and #4's guard remain IN DIRECT TENSION; unresolved, stated as such.
+  Policy-in-force: events axiom + independently-anchored head (the repo, different trust zone)
+  checks log INTEGRITY — never event TRUTH. Only a new probe makes a new observation.
+
+### Correction 2 — the guard restated (accepted: mine was unenforceable)
+"one witness, weight one" cannot be enforced by observing lineage — lineage isn't observable.
+**The observable is divergence.** Two sources that agreed 400 times and never disagreed are,
+until proven otherwise, one source. Refinement adopted:
+- weight agreement by the ENTROPY of the question
+- agreement on easy cases = no evidence of independence (independent witnesses agree on easy
+  questions all the time)
+- agreement on hard cases = weak evidence of independence (weak — shared upstreams can still
+  correlate even hard-agreement; that residual risk is Correction 1's zone again)
+- therefore: lineage tests live on DISAGREEMENT statistics over high-entropy questions.
+
+### Correction 3 — my links list had an identity and a hidden generalization (accepted)
+- Kahan ↔ conformal radii is not an analogy: it is an IDENTITY. Both keep the cheap residual that
+  says how wrong you are — "the thing you discard to save space is precisely the error term."
+  The strongest link, as she said.
+- hash chains ↔ git ancestry: THE SAME OBJECT. Git is a hash chain with a tree on top; the DAG is
+  the generalization. Consequence adopted: linear chains cannot express "this conclusion was
+  derived from two branches" — PALIMPSEST-style linear as_of silently drops merge ancestry,
+  wrong exactly where two lines of evidence converged. The as-of design must walk a MERKLE DAG
+  (RFC 9162-style distinct prefixes), not a chain. Flagged into the PALIMPSEST room research.
