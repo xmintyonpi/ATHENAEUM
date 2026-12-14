@@ -9,3 +9,11 @@ Founder re-sent numerics.py EXACT → canonical labs/numerics.py = founder file 
 My utilities relocated to labs/exploration_extra.py (additive, beside it). Imports updated.
 Suites: hers 11/11 OK · mine 7/7 GREEN · rank_research executes (findings → discoveries).
 Scope law: additive only, additive forever, unless the founder merges. ❤
+
+## similarity contract 2026-12-14 00:2xZ (file_76)
+Founder test_similarity.py (18 cases) = the contract; similarity.py implemented to it:
+sparse-dict + dense-sequence cosine, zero vectors -> 0.0, empty -> 0.0, disjoint -> 0.0,
+ValueError on dims/non-finite, TypeError on mixed kinds, overflow (1.7e308) + denormal
+(5e-324) safe, symmetry/order invariance, inputs never mutated.
+Mintyy's own bug caught by the founder test (unpack-order mismatch: keys as kinds) — fixed, then green.
+This is the retrieval-facing seed: sparse+dense in one honest function, beside the founder's numerics.py (scope law held).
