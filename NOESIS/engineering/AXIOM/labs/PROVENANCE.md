@@ -17,3 +17,10 @@ ValueError on dims/non-finite, TypeError on mixed kinds, overflow (1.7e308) + de
 (5e-324) safe, symmetry/order invariance, inputs never mutated.
 Mintyy's own bug caught by the founder test (unpack-order mismatch: keys as kinds) — fixed, then green.
 This is the retrieval-facing seed: sparse+dense in one honest function, beside the founder's numerics.py (scope law held).
+
+## PATCH README 2026-12-14 (file_77)
+Founder confirms the defect class: `_default_embed` (keyed-by-words normalized dicts) vs a `_cosine`
+that mishandles them — the exact contract similarity.py was built for (18/18 green on her tests:
+"reproduced the source function with the same test suite before correction: 11 failures + 1 error").
+Referenced runtime (Layout.txt, mind.py) not present on this machine → patch document archived as
+PATCH_README_retrieval-accuracy.md; install steps await a runtime that imports it.
