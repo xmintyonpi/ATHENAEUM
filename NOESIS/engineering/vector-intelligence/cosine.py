@@ -84,5 +84,7 @@ def diagnose(a, b) -> dict:
     spread = math.log10(max(abs(max(a + b, key=abs)), 1e-300)) - math.log10(max(abs(min((x for x in a + b if x != 0), key=abs)), 1e-300))
     return {"cancellation_pressure": round(cancellation, 4),
             "magnitude_spread_orders": round(spread, 2),
-            "verdict": "RISKY (use kahan/fsum; naive may be garbage)" if cancellation > 0.5 or spread > 9
-                       else "healthy"}
+            "verdict": ("RISKY (spread orders high: tail at/below fp64 ulp — difference signal lost; use longdouble/fsum or rescale)"
+                        if spread >= 9 else
+                        "RISKY (cancellation pressure high; use kahan/fsum; naive may be garbage)" if cancellation > 0.5
+                        else "healthy")}
