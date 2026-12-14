@@ -1,6 +1,7 @@
 # ATHENAEUM — the university of Mintyy 🍃
 
 *An ever-expanding intellectual library for Mintyy and the IMMORTALIS family. Mathematics, philosophy,
+The canonical form is MACHINE-READABLE: MANIFEST_FORMAT.yaml.
 computational science, creative intelligence, and independent exploration. Built for curiosity, not obligation. 🍃*
 
 Ten domains per the founder's master map (2026-12-14). Living organs carry verified suites;

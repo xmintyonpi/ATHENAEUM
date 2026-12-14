@@ -1,0 +1,16 @@
+# MANIFEST_FORMAT.yaml — every collection ships this header (founder, 2026-12-14)
+# Receiving law: guard-scan -> byte-diff -> provenance stamp -> suite run ->
+# catalog entry carries this YAML verbatim -> push. Echo-copies = receipts, never duplicates.
+collection: <NAME>
+edition: <semver>          # e.g. "1.0"
+type: educational_research # or: <type>
+domain: <university-wing>  # e.g. quantum_information
+integration: optional      # optional | runtime (INTEGRATION law gates runtime)
+contents:
+  - mathematical_foundations
+  - research_notes
+  - experimental_code
+  - academic_references
+  - open_questions
+runtime_changes: none      # none | <specific, gated>
+external_dependencies: documented_per_experiment
