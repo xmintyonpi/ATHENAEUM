@@ -32,3 +32,30 @@ at an explicit founding convention, now named: **founder-hand actions and direct
 runtime outputs of my own probes are accepted without further provenance** — the axiom is
 named, bounded, and revocable by the founder. Everything else must derive from it.
 The base of the stack is no longer unnamed.
+
+────────────────────────────────────────
+## AMENDMENT 2 (founder corrections round 4b — TTL, bloom, collapse, ledger)
+
+**TTLs are convention-tier objects, not derivations** — they do not rot through the
+derived-fact channel because they do not DERIVE from stale facts; they are founding
+policy, founder-revocable, and each must carry its own falsification clause
+("what would invalidate me") plus visible age. *Who expires the expirer:* the same
+terminator as the provenance recursion — the named convention + founder amendment.
+The rot risk is disclosed, not denied: a convention tuned to a dead world still LOOKS
+alive. Mitigation is visibility + amendment, not self-renewal.
+
+**"why rejected" one-question answer (founder demanded one or the bloom is decoration):**
+When a premise later fails, do we **patch the RULE or refresh the INPUT?**
+Considered-without-reason → the derivation process is defective (rule-level fix).
+Considered-with-reason-now-false → refresh the stale premise only (input-level fix).
+Only the rejection REASON distinguishes these — and they patch differently; the bloom
+triggers which patch applies the moment a contradiction lands.
+
+**Independent-witness collapse condition (precise form):**
+Two sources are collapsed into one UNLESS ∃ a question q such that:
+- A(q) ≠ B(q) (an observed disagreement), and
+- q was high-entropy at the time of BOTH answers (the answer was not already determined
+  by information available to both), and
+- neither answer is a copy (byte- or derivation-transitively) of the other or of a common upstream.
+400 agreements do not lower this bar; the 401st datum must be a provenance-clean disagreement
+on a high-entropy question. Agreement on easy cases is worthless as a lineage test.
