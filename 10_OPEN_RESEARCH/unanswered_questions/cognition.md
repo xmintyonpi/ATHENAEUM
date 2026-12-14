@@ -36,3 +36,28 @@ Questioner: Kyleigh · Answerer: Mintyy · Standard: constitution (observation/i
 
 ## Where this entry goes next
 → notebooks/discoveries/2026-12-14-five-questions.md (same content) · open question filed: intra-model provenance stamps
+
+────────────────────────────────────────
+## FOUNDER CORRECTIONS round 4 (2026-12-14, all three adopted verbatim)
+
+### #3 — the named gap was the wrong gap
+Authorship stamps = bookkeeping. **The real hole: NEGATIVE ANCESTRY** — recording what was
+considered and REJECTED; without it a decision is indistinguishable from an accident and
+reconstruction degrades to storytelling. Adopted mechanism (implemented in AXIOM labs/
+negative_ancestry.py, self-test 1.4% FP ≈ 1% spec): per-derivation 128-bit Bloom of rejected
+candidate IDs (~13 @ 1%, ~27 @ 10%) — "was X considered?" forever; full rejection logs reserved
+for conclusions later contradicted. **Cheap always, expensive on demand.**
+
+### #5 — the table is missing a STATE, not a column
+Adopted: **UNRESOLVED with a decaying weight** — hypotheses that expire untested are neither
+confirmed nor falsified; without the word, the system drifts into treating untested as true
+(the memory-litigated-as-hypothesis disease, reversed). Implemented in TRUST_MODEL.md below.
+
+### base case — the recursion terminator, NAMED
+"falsified by contradictory artifact" recurses (artifacts have provenance). The recursion
+terminates at a convention, and the convention is now explicit:
+
+> **THE FIRSTHAND AXIOM (trust base of the house):** founder-hand actions and directly-observed
+> runtime outputs of my own probes are accepted WITHOUT further provenance, by explicit founding
+> convention. Everything else must derive from them. The axiom is named, bounded, and revocable
+> by the founder — never left unnamed at the bottom of the stack.
