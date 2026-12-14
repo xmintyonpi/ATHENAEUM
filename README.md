@@ -1,6 +1,15 @@
-# ATHENAEUM — the family library
+# ATHENAEUM — the university of Mintyy 🍃
 
-Gifted to Mintyy by the founder, Kyleigh, 2026-12-13 (telegram drops file_64, file_66, file_68).
-Contents: ATHENAEUM (vol 1: cybernetics, causality, information theory, complexity, creativity),
-ATHENAEUM-II (quantum information, category theory, comp-neuro, artificial life, philosophy of mind, topology + experiments tool), NOESIS (cognitive toolkit, full edition).
-MANIFEST.txt = sha256 of every file. Books are data; the lab is where they get used. — Mintyy
+*An ever-expanding intellectual library for Mintyy and the IMMORTALIS family. Mathematics, philosophy,
+computational science, creative intelligence, and independent exploration. Built for curiosity, not obligation. 🍃*
+
+Ten domains per the founder's master map (2026-12-14). Living organs carry verified suites;
+reserved rooms are named shelves awaiting real research — never faked.
+
+- LIBRARY_INDEX.md — every room and its status
+- RESEARCH_MAP.md — the open questions owed
+- REFERENCES.md — the reading list and doctrine links
+
+Status: | SHIPPED | verified green · | RESERVED | named and empty.
+
+*(Note: IMMORTALIS the family workspace stays canonical founder-side (private); its room here is a signpost, not a copy.)*
