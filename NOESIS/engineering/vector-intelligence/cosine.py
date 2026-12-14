@@ -59,7 +59,7 @@ def cosine(a, b, *, dtype=None):
     if na == 0.0 or nb == 0.0:
         # recognized defect: the zero vector carries no direction — sin is undefined, cos = 0 by
         # convention AND we say so instead of returning a silent number.
-        return CosineResult(0.0, zero_flag=("a" if na == 0.0 else "b") if na != 0.0 or nb != 0.0 else "both",
+        return CosineResult(0.0, zero_flag=("zero-a" if na == 0.0 else "zero-b") if na != 0.0 or nb != 0.0 else "zero-both",
                             diag={"defect": "zero-vector"})
     if dtype:  # simulated low precision: quantize BEFORE computing (the runtime's real world)
         a = [quant(v, dtype) for v in a]; b = [quant(v, dtype) for v in b]
